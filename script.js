@@ -1,25 +1,23 @@
+
 const divide = (arr, n) => {
-  const maxSum = Number(n);
-  const result = [];
-  let current = [];
-  let sum = 0;
+    let result = [];
+    let current = [];
+    let sum = 0;
 
-  for (let num of arr) {
-    if (current.length > 0 && sum + num > maxSum) {
-      result.push(current);
-      current = [num];
-      sum = num;
-    } else {
-      current.push(num);
-      sum += num;
+    for (let num of arr) {
+        if (current.length > 0 && sum + num > n) {
+            result.push(current);
+            current = [];
+            sum = 0;
+        }
+
+        current.push(num);
+        sum += num;
     }
-  }
 
-  if (current.length > 0) {
-    result.push(current);
-  }
+    if (current.length > 0) {
+        result.push(current);
+    }
 
-  return result;
+    return result;
 };
-
-const n = prompt("Enter n: ");
