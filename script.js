@@ -1,24 +1,25 @@
 const arr = [1, 2, 3, 4, 1, 0, 2, 2];
 
 const divide = (arr, n) => {
-  const maxSum = Number(n);
   const result = [];
-  let currentChunk = [];
-  let currentSum = 0;
+  let current = [];
+  let sum = 0;
 
-  for (const num of arr) {
-    if (currentChunk.length > 0 && currentSum + num > maxSum) {
-      result.push(currentChunk);
-      currentChunk = [num];
-      currentSum = num;
+  for (let num of arr) {
+    if (sum + num <= n) {
+      current.push(num);
+      sum += num;
     } else {
-      currentChunk.push(num);
-      currentSum += num;
+      if (current.length > 0) {
+        result.push(current);
+      }
+      current = [num];
+      sum = num;
     }
   }
 
-  if (currentChunk.length > 0) {
-    result.push(currentChunk);
+  if (current.length > 0) {
+    result.push(current);
   }
 
   return result;
